@@ -1,0 +1,296 @@
+/* 🌐 ROOT VARIABLES */
+:root {
+  --primary: #ef4444; /* Signature Red */
+  --secondary: #f87171;
+  --ims-primary: #4f46e5; /* Indigo for Inventory */
+  --game-primary: #00ff9f; /* Green for Game */
+  --bg: #0a0a0a;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.1);
+  --text-main: #f5f5f5;
+  --text-dim: #94a3b8;
+}
+
+/* 🧱 RESET & BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* 🌌 PARTICLES & LOADER */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  color: var(--primary);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+/* 🧭 NAVIGATION */
+nav {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+nav a.active, nav a:hover {
+  color: var(--primary);
+}
+
+/* 🎯 GLOBAL SECTION CENTERING */
+section {
+  display: flex;
+  flex-direction: column; /* Stacks items vertically */
+  align-items: center;    /* Centers horizontally */
+  justify-content: center;
+  text-align: center;     /* Centers text inside paragraphs */
+  padding: 100px 10%;
+  width: 100%;
+}
+
+/* ⚡ HERO SECTION */
+.hero {
+  height: 90vh;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.hero h2 {
+  font-size: 1.2rem;
+  color: var(--primary);
+  min-height: 1.5em;
+}
+
+/* 📖 ABOUT SECTION */
+.about-content {
+  max-width: 750px;
+  margin-top: 20px;
+}
+
+.about-content p {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+
+/* 🛠 SKILLS SECTION */
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* Centers the skill bubbles */
+  gap: 15px;
+  max-width: 900px;
+  margin-top: 30px;
+}
+
+.skill {
+  padding: 12px 25px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.skill:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: translateY(-5px);
+}
+
+/* 📦 PROJECT GRID */
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  width: 100%;
+  margin-top: 40px;
+}
+
+.project-card {
+  background: var(--card-bg);
+  padding: 45px 30px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  opacity: 0; /* Handled by JS */
+}
+
+.project-card.show {
+  opacity: 1;
+}
+
+.project-card:hover {
+  transform: translateY(-12px);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 🎨 PROJECT LOGOS */
+.logo-card, .inventory-logo {
+  margin-bottom: 25px;
+}
+
+.neural { color: var(--game-primary); font-weight: 800; font-size: 1.3rem; }
+.decryptor { color: #00d9ff; font-weight: 300; font-size: 1.3rem; }
+
+.ims-main { font-weight: 800; font-size: 1.6rem; color: var(--ims-primary); display: block; }
+.ims-sub { font-weight: 400; letter-spacing: 8px; color: var(--text-dim); display: block; margin-top: 5px; }
+
+/* 💎 CARD GLOWS */
+.project-card:has(.logo-card):hover { box-shadow: 0 20px 40px rgba(0, 255, 159, 0.1); }
+.project-card:has(.inventory-logo):hover { box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15); }
+
+/* 🔘 BUTTONS */
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 35px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+  border: none;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+}
+
+.project-card:has(.inventory-logo) .btn {
+  background: var(--ims-primary);
+}
+
+/* 📢 CTA SECTION */
+.cta {
+  background: linear-gradient(to bottom, transparent, rgba(239, 68, 68, 0.05));
+}
+
+/* 🎬 ANIMATIONS */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.8s ease-out;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+  section { padding: 60px 5%; }
+  .hero h1 { font-size: 2.8rem; }
+  .projects-container { grid-template-columns: 1fr; }
+}
+
+/* 📞 CONTACT PAGE SPECIFIC STYLES */
+.contact-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.contact-card {
+  background: var(--card-bg);
+  padding: 50px 30px;
+  border-radius: 25px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.4s ease;
+}
+
+.contact-card i {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.contact-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.contact-card p {
+  color: var(--text-dim);
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+.contact-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary);
+  box-shadow: 0 15px 30px rgba(239, 68, 68, 0.1);
+}
+
+/* Quick Fix for Header spacing on Contact Page */
+.contact-header {
+  padding-bottom: 40px;
+}
+
+.contact-header h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
